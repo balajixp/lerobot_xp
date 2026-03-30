@@ -1,0 +1,97 @@
+lerobot-teleoperate \
+    --robot.type=so101_follower \
+    --robot.port=/dev/follower_arm \
+    --robot.id=my_awesome_follower_arm \
+    --teleop.type=so101_leader \
+    --teleop.port=/dev/leader_arm \
+    --teleop.id=my_awesome_leader_arm
+
+
+
+    --robot.cameras="{ front: {type: opencv, index_or_path: 0, width: 1920, height: 1080, fps: 30}}"
+
+lerobot-teleoperate \
+    --robot.type=so101_follower \
+    --robot.port=/dev/follower_arm \
+    --robot.id=my_awesome_follower_arm \
+    --robot.cameras="{ front: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30}, wrist: {type: opencv, index_or_path: 4, width: 640, height: 480, fps: 30}}" \
+    --teleop.type=so101_leader \
+    --teleop.port=/dev/leader_arm \
+    --teleop.id=my_awesome_leader_arm \
+    --display_data=true
+
+
+
+lerobot-record     --robot.type=so101_follower     --robot.port=/dev/follower_arm \
+     --robot.id=my_awesome_follower_arm \
+    --robot.cameras="{ wrist: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30}, front: {type: opencv, index_or_path: 4, width: 640, height: 480, fps: 30}}" \
+     --teleop.type=so101_leader \
+         --teleop.port=/dev/leader_arm  \
+            --teleop.id=my_awesome_leader_arm  \
+               --display_data=true  \
+                  --dataset.repo_id=17-06/record-test  \
+                     --dataset.num_episodes=77 \
+                        --dataset.single_task="Grab the red cube and put it in the box"    \
+                        --dataset.episode_time_s=20 \
+                         --dataset.streaming_encoding=true     --dataset.encoder_threads=2    --dataset.reset_time_s=10    --dataset.push_to_hub=false
+
+
+
+
+
+                         ============
+                         lerobot-teleoperate     --robot.type=so101_follower     --robot.port=/dev/follower_arm     --robot.id=my_awesome_follower_arm     
+                         --robot.cameras="{ wrist: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30}, front: {type: opencv, index_or_path: 4, width: 640, height: 480, fps: 30}}"
+                              --teleop.type=so101_leader     --teleop.port=/dev/leader_arm     --teleop.id=my_awesome_leader_arm     --display_data=true
+
+
+
+
+
+
+lerobot-record     --robot.type=so101_follower     --robot.port=/dev/follower_arm \
+     --robot.id=my_awesome_follower_arm \
+    --robot.cameras="{ wrist: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30}, front: {type: opencv, index_or_path: 4, width: 640, height: 480, fps: 30}}" \
+     --teleop.type=so101_leader \
+         --teleop.port=/dev/leader_arm  \
+            --teleop.id=my_awesome_leader_arm  \
+               --display_data=true  \
+                  --dataset.repo_id=17-06/record-test  \
+                     --dataset.num_episodes=77 \
+                        --dataset.single_task="Grab the red cube and put it in the box"    \
+                        --dataset.episode_time_s=20 \
+                         --dataset.streaming_encoding=true     --dataset.encoder_threads=2    --dataset.reset_time_s=10    --dataset.push_to_hub=false
+
+
+lerobot-record  \
+  --robot.type=so101_follower \
+  --robot.port=/dev/follower_arm \
+  --robot.cameras="{ wrist: {type: opencv, index_or_path: 4, width: 640, height: 480, fps: 30}, front: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30}}" \
+  --display_data=false \
+  --dataset.repo_id=$16:4525/eval_so100 \
+  --dataset.single_task="Grab the red cube and put it in the box" \
+  --dataset.streaming_encoding=true \
+  --dataset.encoder_threads=2 \
+  --policy.path=/home/badri/mine/xp robotics/lerobot/outputs/checkpoints/smolvla/020000/pretrained_model
+
+
+lerobot-record    --robot.type=so101_follower   --robot.port=/dev/follower_arm   --robot.cameras="{ wrist: {type: opencv, index_or_path: 4, width: 640, height: 480, fps: 30}, front: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30}}"   --display_data=false   --dataset.single_task="Grab the red cube and put it in the box"   --dataset.streaming_encoding=true   --dataset.encoder_threads=2   --policy.path=/home/badri/mine/xp\ robotics/lerobot/outputs/checkpoints/smolvla/020000/pretrained_model --dataset.push_to_hub=false --policy.push_to_hub=false --dataset.rename_map='{"observation.images.wrist": "observation.images.camera1", "observation.images.front": "observation.images.camera2"}' --dataset.repo_id=171425/eval_so100
+
+
+lerobot-record    --robot.type=so101_follower   --robot.port=/dev/follower_arm   --robot.cameras="{ wrist: {type: opencv, index_or_path: 4, width: 640, height: 480, fps: 30}, front: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30}}"   --display_data=false   --dataset.single_task="Grab the red cube and put it in the box"   --dataset.streaming_encoding=true   --dataset.encoder_threads=2   --policy.path=/home/badri/mine/xp\ robotics/lerobot/outputs/checkpoints/smolvla/020000/pretrained_model --dataset.push_to_hub=false --policy.push_to_hub=false --dataset.rename_map='{"observation.images.wrist": "observation.images.camera1", "observation.images.front": "observation.images.camera2"}' --dataset.repo_id=170026/eval_so101
+
+
+python -m lerobot.async_inference.robot_client \
+    --server_address=192.168.1.32:8080 \
+    --robot.type=so101_follower \
+    --robot.port=/dev/follower_arm \
+    --robot.id=my_awesome_follower_arm\
+    --robot.cameras="{ wrist: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30}, front: {type: opencv, index_or_path: 4, width: 640, height: 480, fps: 30}}" \
+    --task="Grab the red cube and put it in the box" \
+    --policy_type=act \
+    --pretrained_name_or_path=/home/balaji/xprobotics/lerobot/outputs/train/act_your_dataset/checkpoints/020000/pretrained_model\
+    --policy_device=cuda \
+    --actions_per_chunk=50 \
+    --chunk_size_threshold=0.5 \
+    --aggregate_fn_name=weighted_average \
+    --debug_visualize_queue_size=True
